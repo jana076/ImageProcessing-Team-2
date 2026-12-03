@@ -1,7 +1,7 @@
 # Image Processing with Matrices (C++)
 
 **Program:** Fuzetek Autumn Training 2026 — C++ Data Structures Module  
-**Group:** Team 2 (Group 2) — Project 3  
+**Group:** Team 2 (Group 2)-Project 3  
 
 ---
 
