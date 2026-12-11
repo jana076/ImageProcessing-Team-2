@@ -147,15 +147,21 @@ public:
  * 3. Return the grayscale image
  */
 Image convertToGrayscale(const Image& input) {
-    int height = input.getHeight();
     int width = input.getWidth();
-    Image output(width, height, 1); // Single channel for grayscale
+    int height = input.getHeight();
+    Image output(width, height, 1);
 
-    // TODO: Implement this function
-    // For each pixel:
-    //   Get R, G, B values from input image
-    //   Calculate gray = 0.299*R + 0.587*G + 0.114*B
-    //   Set output(y, x, 0) = gray
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            int r = input(y, x, 0);
+            int g = input(y, x, 1);
+            int b = input(y, x, 2);
+            int gray = static_cast<int>(0.299 * r + 0.587 * g + 0.114 * b);
+            if (gray < 0) gray = 0;
+            if (gray > 255) gray = 255;
+            output(y, x, 0) = gray;
+        }
+    }
 
     return output;
 }
@@ -227,20 +233,25 @@ for (int y = 0; y < height; y++) {
  *    - Clamp the result between 0 and 255
  * 3. Return the adjusted image
  */
-Image adjustBrightness(const Image& input, int value) {
-    int height = input.getHeight();
+Image adjustBrightness(const Image& input, int delta) {
     int width = input.getWidth();
+    int height = input.getHeight();
     int channels = input.getChannels();
     Image output(width, height, channels);
 
-    // TODO: Implement this function
-    // For each pixel and each channel:
-    //   new_value = input(y, x, c) + value
-    //   output(y, x, c) = max(0, min(255, new_value))
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            for (int c = 0; c < channels; c++) {
+                int val = input(y, x, c) + delta;
+                if (val < 0) val = 0;
+                if (val > 255) val = 255;
+                output(y, x, c) = val;
+            }
+        }
+    }
 
     return output;
 }
-
 /**
  * Adjusts image contrast
  *
@@ -253,16 +264,22 @@ Image adjustBrightness(const Image& input, int value) {
  *    - Clamp the result between 0 and 255
  * 3. Return the adjusted image
  */
-Image adjustContrast(const Image& input, float factor) {
-    int height = input.getHeight();
+Image adjustContrast(const Image& input, double factor) {
     int width = input.getWidth();
+    int height = input.getHeight();
     int channels = input.getChannels();
     Image output(width, height, channels);
 
-    // TODO: Implement this function
-    // For each pixel and each channel:
-    //   new_value = factor * (input(y, x, c) - 128) + 128
-    //   output(y, x, c) = max(0, min(255, new_value))
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            for (int c = 0; c < channels; c++) {
+                int val = static_cast<int>((input(y, x, c) - 128) * factor + 128);
+                if (val < 0) val = 0;
+                if (val > 255) val = 255;
+                output(y, x, c) = val;
+            }
+        }
+    }
 
     return output;
 }
